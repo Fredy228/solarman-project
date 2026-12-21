@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { ConfigModule, ConfigService } from '@nestjs/config';
 import { TelegrafModule } from 'nestjs-telegraf';
 
+import { TelegramPolling } from './telegram.polling';
 import { TelegramService } from './telegram.service';
 import { TelegramUpdate } from './telegram.update';
 
@@ -12,7 +13,8 @@ const telegramImports =
           imports: [ConfigModule],
           inject: [ConfigService],
           useFactory: (config: ConfigService) => ({
-            token: config.get<string>('TELEGRAM_TOKEN') || '',
+            token: config.get<string>('TELEGRAM_TOKEN')?.trim() || '',
+            launchOptions: false as const,
           }),
         }),
       ]
@@ -20,7 +22,7 @@ const telegramImports =
 
 @Module({
   imports: [ConfigModule, ...telegramImports],
-  providers: [TelegramService, TelegramUpdate],
+  providers: [TelegramService, TelegramUpdate, TelegramPolling],
   exports: [TelegramService],
 })
 export class TelegramModule {}
