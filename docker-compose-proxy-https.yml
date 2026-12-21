@@ -15,6 +15,7 @@ services:
     volumes:
       - ./nginx:/etc/nginx/templates
       - /etc/letsencrypt:/etc/letsencrypt:ro
+      - /var/www/certbot:/var/www/certbot:ro
       - nginx-cache:/var/cache/nginx
     restart: unless-stopped
 
